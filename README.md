@@ -81,21 +81,29 @@ The live storefront uses this stack. Published source in this repository is limi
 
 ## Explore the Source
 
-<table>
+<table width="100%">
 <tr>
-<td align="center"><strong>8</strong><br>Liquid sections</td>
-<td align="center"><strong>19</strong><br>CSS files</td>
-<td align="center"><strong>27</strong><br>Design source files</td>
+<td align="center" width="400"><strong>8</strong><br>Liquid sections</td>
+<td align="center" width="400"><strong>19</strong><br>CSS files</td>
+<td align="center" width="400"><strong>27</strong><br>Design source files</td>
 </tr>
 </table>
 
-| Start here | Source |
-| --- | --- |
-| Homepage hero | [Liquid](./design-source/sections/crumbelle-hero.liquid) / [CSS](./design-source/assets/crumbelle-hero.css) |
-| Header and navigation | [Liquid](./design-source/sections/crumbelle-header.liquid) / [CSS](./design-source/assets/crumbelle-header.css) |
-| Homepage content | [Liquid](./design-source/sections/crumbelle-home-content.liquid) / [CSS](./design-source/assets/crumbelle-home-content.css) |
-| Related products | [Liquid](./design-source/sections/crumbelle-related-products.liquid) / [CSS](./design-source/assets/crumbelle-related-products.css) |
-| Cart presentation | [CSS](./design-source/assets/crumbelle-cart.css) |
+<table width="100%">
+<thead>
+<tr>
+<th align="left" width="600">Start here</th>
+<th align="left" width="600">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Homepage hero</td><td><a href="./design-source/sections/crumbelle-hero.liquid">Liquid</a> / <a href="./design-source/assets/crumbelle-hero.css">CSS</a></td></tr>
+<tr><td>Header and navigation</td><td><a href="./design-source/sections/crumbelle-header.liquid">Liquid</a> / <a href="./design-source/assets/crumbelle-header.css">CSS</a></td></tr>
+<tr><td>Homepage content</td><td><a href="./design-source/sections/crumbelle-home-content.liquid">Liquid</a> / <a href="./design-source/assets/crumbelle-home-content.css">CSS</a></td></tr>
+<tr><td>Related products</td><td><a href="./design-source/sections/crumbelle-related-products.liquid">Liquid</a> / <a href="./design-source/assets/crumbelle-related-products.css">CSS</a></td></tr>
+<tr><td>Cart presentation</td><td><a href="./design-source/assets/crumbelle-cart.css">CSS</a></td></tr>
+</tbody>
+</table>
 
 <details>
 <summary>Repository structure</summary>
