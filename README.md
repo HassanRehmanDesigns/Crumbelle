@@ -1,6 +1,8 @@
 <div align="center">
 
-# Crumbelle
+<p>
+  <a href="https://crumbelle.ca/"><img src="./docs/crumbelle-logo.svg" width="240" alt="Crumbelle Artisan Baking"></a>
+</p>
 
 ### Artisan baking. A thoughtfully crafted storefront.
 
