@@ -30,13 +30,21 @@ The storefront builds on Shopify's **Horizon** theme with custom Liquid sections
 
 ## Storefront Highlights
 
-| Experience | Design focus |
-| --- | --- |
-| **First impression** | Seasonal hero, custom navigation, and clear calls to action |
-| **Product discovery** | Menu banners, product presentation, and related products |
-| **Brand storytelling** | Bakery content, kitchen section, and benefits |
-| **Shopping flow** | Styling for cart, order, and order-review pages |
-| **Across screens** | Responsive layouts and mobile-specific presentation |
+<table width="100%">
+<thead>
+<tr>
+<th align="left" width="220">Experience</th>
+<th align="left" width="1000">Design focus</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>First impression</strong></td><td>Seasonal hero, custom navigation, and clear calls to action</td></tr>
+<tr><td><strong>Product discovery</strong></td><td>Menu banners, product presentation, and related products</td></tr>
+<tr><td><strong>Brand storytelling</strong></td><td>Bakery content, kitchen section, and benefits</td></tr>
+<tr><td><strong>Shopping flow</strong></td><td>Styling for cart, order, and order-review pages</td></tr>
+<tr><td><strong>Across screens</strong></td><td>Responsive layouts and mobile-specific presentation</td></tr>
+</tbody>
+</table>
 
 ## Technology
 
