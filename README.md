@@ -49,14 +49,27 @@ The storefront builds on Shopify's **Horizon** theme with custom Liquid sections
 ## Technology
 
 <p>
-  <img src="https://cdn.simpleicons.org/shopify/7AB55C" width="32" height="32" alt="Shopify"> &nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/html5/html5-original.svg" width="32" height="32" alt="HTML"> &nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/css3/css3-original.svg" width="32" height="32" alt="CSS">
+  <img src="https://cdn.simpleicons.org/shopify/7AB55C" width="36" height="36" alt="Shopify" title="Shopify"> &nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/html5/html5-original.svg" width="36" height="36" alt="HTML5" title="HTML5"> &nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/css3/css3-original.svg" width="36" height="36" alt="CSS3" title="CSS3"> &nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/javascript/javascript-original.svg" width="36" height="36" alt="JavaScript" title="JavaScript"> &nbsp;
+  <img src="https://cdn.simpleicons.org/json/E6DCD5" width="36" height="36" alt="JSON" title="JSON">
 </p>
 
-**Shopify ? Liquid ? HTML ? CSS**
+**Shopify / Liquid / HTML5 / CSS3 / JavaScript / JSON**
 
-The live theme also uses JavaScript and JSON templates. This repository publishes selected Liquid and CSS source.
+| Technology | Used for |
+| --- | --- |
+| **Shopify** | Storefront platform and theme integration |
+| **Liquid** | Dynamic theme markup and reusable sections |
+| **HTML5** | Semantic page structure |
+| **CSS3** | Layout, responsive styling, typography, and visual effects |
+| **JavaScript** | Interactive storefront behaviour |
+| **JSON** | Page templates and theme configuration |
+
+**Theme foundation:** Shopify Horizon.
+
+The live storefront uses this stack. Published source in this repository is limited to selected Liquid sections and CSS files.
 
 ## Explore the Source
 
@@ -70,10 +83,10 @@ The live theme also uses JavaScript and JSON templates. This repository publishe
 
 | Start here | Source |
 | --- | --- |
-| Homepage hero | [Liquid](./design-source/sections/crumbelle-hero.liquid) ? [CSS](./design-source/assets/crumbelle-hero.css) |
-| Header and navigation | [Liquid](./design-source/sections/crumbelle-header.liquid) ? [CSS](./design-source/assets/crumbelle-header.css) |
-| Homepage content | [Liquid](./design-source/sections/crumbelle-home-content.liquid) ? [CSS](./design-source/assets/crumbelle-home-content.css) |
-| Related products | [Liquid](./design-source/sections/crumbelle-related-products.liquid) ? [CSS](./design-source/assets/crumbelle-related-products.css) |
+| Homepage hero | [Liquid](./design-source/sections/crumbelle-hero.liquid) / [CSS](./design-source/assets/crumbelle-hero.css) |
+| Header and navigation | [Liquid](./design-source/sections/crumbelle-header.liquid) / [CSS](./design-source/assets/crumbelle-header.css) |
+| Homepage content | [Liquid](./design-source/sections/crumbelle-home-content.liquid) / [CSS](./design-source/assets/crumbelle-home-content.css) |
+| Related products | [Liquid](./design-source/sections/crumbelle-related-products.liquid) / [CSS](./design-source/assets/crumbelle-related-products.css) |
 | Cart presentation | [CSS](./design-source/assets/crumbelle-cart.css) |
 
 <details>
@@ -81,12 +94,12 @@ The live theme also uses JavaScript and JSON templates. This repository publishe
 
 ```text
 crumbelle/
-??? README.md
-??? docs/            # README button assets
-??? design-source/
-    ??? README.md
-    ??? sections/     # Selected visual Liquid sections
-    ??? assets/       # Custom storefront CSS
+|-- README.md
+|-- docs/            # README button assets
+|-- design-source/
+    |-- README.md
+    |-- sections/     # Selected visual Liquid sections
+    |-- assets/       # Custom storefront CSS
 ```
 
 </details>

@@ -19,4 +19,4 @@ Only selected visual Liquid sections and CSS are published. Backend services, in
 
 The underlying Horizon theme is by Shopify. No reuse license is granted for the source or branding.
 
-[Back to the project](../README.md) ? [Visit Crumbelle](https://crumbelle.ca/)
+[Back to the project](../README.md) / [Visit Crumbelle](https://crumbelle.ca/)
