@@ -12,7 +12,9 @@ Shopify storefront design and theme customization for Crumbelle.
   <img src="https://img.shields.io/badge/Source-Liquid_%2B_CSS-C45B36?style=flat-square" alt="Liquid and CSS source">
 </p>
 
-**[Visit Crumbelle ?](https://crumbelle.ca/)** &nbsp; / &nbsp; **[Explore the code](./design-source/)**
+<p align="center">
+<a href="https://crumbelle.ca/"><img src="./docs/visit-site.svg" width="164" height="40" alt="Visit Crumbelle"></a> <a href="./design-source/"><img src="./docs/explore-code.svg" width="164" height="40" alt="Explore the code"></a>
+</p>
 
 </div>
 
@@ -70,6 +72,7 @@ The live theme also uses JavaScript and JSON templates. This repository publishe
 ```text
 crumbelle/
 ??? README.md
+??? docs/            # README button assets
 ??? design-source/
     ??? README.md
     ??? sections/     # Selected visual Liquid sections
@@ -91,7 +94,7 @@ The underlying **Horizon** theme is by **Shopify**. Crumbelle branding and store
 ---
 
 <p align="center">
-  <a href="https://crumbelle.ca/"><strong>Explore the storefront ?</strong></a>
+  <a href="https://crumbelle.ca/"><strong>Explore the storefront</strong></a>
   &nbsp; / &nbsp;
   <a href="mailto:hassanrehman5890@gmail.com">Contact Hassan</a>
 </p>
