@@ -12,19 +12,6 @@ A bakery storefront with custom shopping, cart, and order pages.
 
 ---
 
-## Storefront Preview
-
-![Crumbelle desktop storefront](./screenshots/desktop.png)
-
-<details>
-<summary>View the mobile storefront</summary>
-
-<br>
-
-<img src="./screenshots/mobile.png" width="390" alt="Crumbelle mobile storefront">
-
-</details>
-
 ## Project Overview
 
 Crumbelle is a Shopify storefront built on Shopify's Horizon theme, with custom Liquid sections, page templates, CSS, and JavaScript.
@@ -50,7 +37,7 @@ Crumbelle is a Shopify storefront built on Shopify's Horizon theme, with custom 
 
 ## About This Repository
 
-This repository is a portfolio showcase. It contains project documentation, screenshots, and [selected storefront design source](./design-source/README.md). The storefront runs on Shopify.
+This repository is a portfolio showcase. It contains project documentation and [selected storefront design source](./design-source/README.md). The storefront runs on Shopify.
 
 The source excerpts include custom CSS and selected visual Liquid sections. They are not a complete or installable theme. Backend services, store configuration, and order/payment integration JavaScript are excluded.
 
