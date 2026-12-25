@@ -2,47 +2,96 @@
 
 # Crumbelle
 
-### Shopify Storefront · Design & Theme Customization
+### Artisan baking. A thoughtfully crafted storefront.
 
-A bakery storefront with custom shopping, cart, and order pages.
+Shopify storefront design and theme customization for Crumbelle.
 
-**[Visit the live website ↗](https://crumbelle.ca/)**
+<p>
+  <img src="https://img.shields.io/badge/Shopify-Storefront-7AB55C?style=flat-square&amp;logo=shopify&amp;logoColor=white" alt="Shopify storefront">
+  <img src="https://img.shields.io/badge/Theme-Horizon-382B29?style=flat-square" alt="Built on Horizon">
+  <img src="https://img.shields.io/badge/Source-Liquid_%2B_CSS-C45B36?style=flat-square" alt="Liquid and CSS source">
+</p>
+
+**[Visit Crumbelle ?](https://crumbelle.ca/)** &nbsp; / &nbsp; **[Explore the code](./design-source/)**
 
 </div>
 
 ---
 
-## Project Overview
+## The Project
 
-Crumbelle is a Shopify storefront built on Shopify's Horizon theme, with custom Liquid sections, page templates, CSS, and JavaScript.
+Crumbelle brings an artisan bakery's identity into a Shopify shopping experience. Warm cream backgrounds, burgundy accents, expressive typography, and seasonal product imagery carry the brand from the homepage through product browsing and ordering.
 
-| Area | Implementation |
+The storefront builds on Shopify's **Horizon** theme with custom Liquid sections and dedicated styling for desktop and mobile.
+
+## Storefront Highlights
+
+| Experience | Design focus |
 | --- | --- |
-| Storefront | Custom homepage, header, footer, and brand styling |
-| Shopping | Menu, product, and collection page customizations |
-| Cart & Ordering | Custom cart, order, and order-review sections |
-| Supporting Pages | Contact, privacy policy, and terms pages |
-| Responsive Design | Desktop and mobile layouts with dedicated mobile assets |
+| **First impression** | Seasonal hero, custom navigation, and clear calls to action |
+| **Product discovery** | Menu banners, product presentation, and related products |
+| **Brand storytelling** | Bakery content, kitchen section, and benefits |
+| **Shopping flow** | Styling for cart, order, and order-review pages |
+| **Across screens** | Responsive layouts and mobile-specific presentation |
 
-## Built With
+## Technology
 
 <p>
-  <img src="https://cdn.simpleicons.org/shopify/7AB55C" width="34" height="34" alt="Shopify"> &nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/html5/html5-original.svg" width="34" height="34" alt="HTML"> &nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/css3/css3-original.svg" width="34" height="34" alt="CSS"> &nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/javascript/javascript-original.svg" width="34" height="34" alt="JavaScript">
+  <img src="https://cdn.simpleicons.org/shopify/7AB55C" width="32" height="32" alt="Shopify"> &nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/html5/html5-original.svg" width="32" height="32" alt="HTML"> &nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/css3/css3-original.svg" width="32" height="32" alt="CSS">
 </p>
 
-**Shopify Liquid · JSON templates · Horizon theme**
+**Shopify ? Liquid ? HTML ? CSS**
 
-## About This Repository
+The live theme also uses JavaScript and JSON templates. This repository publishes selected Liquid and CSS source.
 
-This repository is a portfolio showcase. It contains project documentation and [selected storefront design source](./design-source/README.md). The storefront runs on Shopify.
+## Explore the Source
 
-The source excerpts include custom CSS and selected visual Liquid sections. They are not a complete or installable theme. Backend services, store configuration, and order/payment integration JavaScript are excluded.
+<table>
+<tr>
+<td align="center"><strong>8</strong><br>Liquid sections</td>
+<td align="center"><strong>19</strong><br>CSS files</td>
+<td align="center"><strong>27</strong><br>Design source files</td>
+</tr>
+</table>
 
-The underlying Horizon theme is by Shopify.
+| Start here | Source |
+| --- | --- |
+| Homepage hero | [Liquid](./design-source/sections/crumbelle-hero.liquid) ? [CSS](./design-source/assets/crumbelle-hero.css) |
+| Header and navigation | [Liquid](./design-source/sections/crumbelle-header.liquid) ? [CSS](./design-source/assets/crumbelle-header.css) |
+| Homepage content | [Liquid](./design-source/sections/crumbelle-home-content.liquid) ? [CSS](./design-source/assets/crumbelle-home-content.css) |
+| Related products | [Liquid](./design-source/sections/crumbelle-related-products.liquid) ? [CSS](./design-source/assets/crumbelle-related-products.css) |
+| Cart presentation | [CSS](./design-source/assets/crumbelle-cart.css) |
+
+<details>
+<summary>Repository structure</summary>
+
+```text
+crumbelle/
+??? README.md
+??? design-source/
+    ??? README.md
+    ??? sections/     # Selected visual Liquid sections
+    ??? assets/       # Custom storefront CSS
+```
+
+</details>
+
+## Using This Repository
+
+Browse the linked source to review the section structure and styling. For the working storefront, visit **[crumbelle.ca](https://crumbelle.ca/)**.
+
+This is a curated source showcase, not an installable Shopify theme. Referenced images, snippets, blocks, scripts, and store settings are not included, so these files do not run as a standalone website.
+
+## Credits
+
+The underlying **Horizon** theme is by **Shopify**. Crumbelle branding and storefront assets belong to their respective owners. No reuse license is granted by this repository.
 
 ---
 
-**[Explore Crumbelle ↗](https://crumbelle.ca/)** · **[Contact Hassan](mailto:hassanrehman5890@gmail.com)**
+<p align="center">
+  <a href="https://crumbelle.ca/"><strong>Explore the storefront ?</strong></a>
+  &nbsp; / &nbsp;
+  <a href="mailto:hassanrehman5890@gmail.com">Contact Hassan</a>
+</p>

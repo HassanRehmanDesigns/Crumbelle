@@ -1,14 +1,22 @@
-# Selected Storefront Design Source
+# Storefront Design Source
 
-This folder contains 27 selected files from the local Crumbelle theme.
+Selected visual sections and styles from the Crumbelle Shopify storefront.
 
-- 19 custom CSS files.
-- 8 visual Shopify Liquid sections.
+| Directory | Contents |
+| --- | --- |
+| [sections](./sections/) | 8 Liquid sections for the hero, navigation, homepage content, kitchen, benefits, menu banner, pickup banner, and related products |
+| [assets](./assets/) | 19 CSS files covering storefront layout, product presentation, cart, ordering, and supporting pages |
 
-These are source excerpts for portfolio review. They are not a complete or installable Shopify theme. Referenced assets, snippets, blocks, JavaScript, and store settings are not included. Some interactions require those omitted dependencies.
+## Review the Code
 
-Backend services, order/payment integration JavaScript, store configuration, theme exports, setup scripts, local development files, and original Git history are excluded.
+Start with [the hero section](./sections/crumbelle-hero.liquid) and [its stylesheet](./assets/crumbelle-hero.css). Each section contains its Liquid markup and, where applicable, a Shopify section schema.
 
-The source files were copied without altering the original local theme. A best-effort text scan checked the selected files for email addresses, common credential markers, private key headers, phone patterns, and external integration URLs. This check does not guarantee that every possible form of sensitive information is absent.
+These files are portfolio source excerpts. A working installation requires the complete theme and its referenced images, snippets, blocks, scripts, settings, and templates. This repository is not a deployable theme package.
 
-The underlying Horizon theme is by Shopify. This folder showcases selected Crumbelle customizations and does not grant a license to reuse the website's branding or source.
+## Scope
+
+Only selected visual Liquid sections and CSS are published. Backend services, integration JavaScript, store configuration, setup scripts, and theme exports are excluded.
+
+The underlying Horizon theme is by Shopify. No reuse license is granted for the source or branding.
+
+[Back to the project](../README.md) ? [Visit Crumbelle](https://crumbelle.ca/)
