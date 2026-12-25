@@ -1,0 +1,264 @@
+{% render 'crumbelle-menu-design', section: section %}
+{{ 'crumbelle-menu-banner.css' | asset_url | stylesheet_tag }}
+<section class="cb-menu-banner" style="--menu-bg:{{ section.settings.background }};--menu-wine:{{ section.settings.text_color }}" aria-labelledby="cb-menu-heading-{{ section.id }}">
+  {% if section.settings.decorations %}
+    <picture>
+      <source media="(max-width: 749px)" srcset="{% if section.settings.mobile_image != blank %}{{ section.settings.mobile_image | image_url: width: 1000 }}{% else %}{{ 'crumbelle-menu-greenery-mobile.png' | asset_url }}{% endif %}">
+    {% if section.settings.banner_image != blank %}
+      {{ section.settings.banner_image | image_url: width: 2400 | image_tag: class: 'cb-menu-backdrop', loading: 'eager', fetchpriority: 'high', alt: '' }}
+    {% else %}
+      <img class="cb-menu-backdrop" src="{{ 'crumbelle-menu-greenery.png' | asset_url }}" alt="" width="2172" height="724" fetchpriority="high" loading="eager">
+    {% endif %}
+    </picture>
+    {% if section.settings.show_ribbon %}
+    {% if section.settings.ribbon_image != blank %}
+      {{ section.settings.ribbon_image | image_url: width: 900 | image_tag: class: 'cb-menu-bow', loading: 'eager', alt: '' }}
+    {% else %}
+      <img class="cb-menu-bow" src="{{ 'crumbelle-menu-ribbon.png' | asset_url }}" alt="" width="2172" height="724" loading="eager">
+    {% endif %}
+  {% endif %}
+  {% endif %}
+  <div class="cb-menu-banner-copy">
+    <h1 id="cb-menu-heading-{{ section.id }}">{{ section.settings.heading | escape }}</h1>
+    {% if section.settings.show_heart %}<svg class="cb-menu-heart" viewBox="0 0 250 32" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M10 22c28-3 55-4 87-2m57 0c32-2 59-1 86 2M124 29c-5-7-16-12-16-19 0-8 12-10 16-1 5-9 17-7 17 1 0 7-12 12-17 19Z"/></g></svg>{% endif %}
+    <p>{{ section.settings.subtitle | escape }}</p>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Crumbelle menu banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Our Holiday Menu"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Cookies  |  Treats  |  Christmas Boxes"
+    },
+    {
+      "type": "checkbox",
+      "id": "decorations",
+      "label": "Show ribbon and greenery",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_image",
+      "label": "Greenery background image"
+    },
+    {
+      "type": "image_picker",
+      "id": "ribbon_image",
+      "label": "Ribbon image",
+      "info": "Use a transparent PNG to overlap the banner edge."
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#fff5e9"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#690d19"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile background image"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_ribbon",
+      "label": "Show ribbon",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heart",
+      "label": "Show heart divider",
+      "default": true
+    },
+    {
+      "type": "paragraph",
+      "content": "Sizes and spacing of 0 preserve the current responsive design."
+    },
+    {
+      "type": "checkbox",
+      "id": "heading_custom_font",
+      "label": "Use custom heading font",
+      "default": false
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "Heading font",
+      "default": "lato_n4"
+    },
+    {
+      "type": "checkbox",
+      "id": "body_custom_font",
+      "label": "Use custom body font",
+      "default": false
+    },
+    {
+      "type": "font_picker",
+      "id": "body_font",
+      "label": "Body font",
+      "default": "lato_n4"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Desktop / tablet: Heading size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Mobile: Heading size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size",
+      "label": "Desktop / tablet: Subtitle size",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size_mobile",
+      "label": "Mobile: Subtitle size",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Desktop / tablet: Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Mobile: Top spacing",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Desktop / tablet: Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Mobile: Bottom spacing",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "ribbon_width",
+      "label": "Desktop / tablet: Ribbon width",
+      "min": 0,
+      "max": 600,
+      "step": 10,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "ribbon_width_mobile",
+      "label": "Mobile: Ribbon width",
+      "min": 0,
+      "max": 600,
+      "step": 10,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heart_width",
+      "label": "Desktop / tablet: Heart divider width",
+      "min": 0,
+      "max": 400,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heart_width_mobile",
+      "label": "Mobile: Heart divider width",
+      "min": 0,
+      "max": 400,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "ribbon_top",
+      "label": "Desktop / tablet: ribbon top offset",
+      "min": -80,
+      "max": 80,
+      "step": 2,
+      "default": -32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "ribbon_top_mobile",
+      "label": "Mobile: ribbon top offset",
+      "min": -80,
+      "max": 80,
+      "step": 2,
+      "default": -24,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Crumbelle menu banner"
+    }
+  ]
+}
+{% endschema %}

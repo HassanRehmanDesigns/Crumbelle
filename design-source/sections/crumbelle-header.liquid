@@ -1,0 +1,353 @@
+{% render 'crumbelle-section-design', section: section %}
+{{ 'crumbelle-header.css' | asset_url | stylesheet_tag }}
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --cb-cream: {{ section.settings.background }};
+    --cb-wine: {{ section.settings.accent }};
+    --cb-ink: {{ section.settings.text_color }};
+    --cb-gold: {{ section.settings.gold }};
+    --cb-script: 'Great Vibes', 'Brush Script MT', cursive;
+  }
+  {% if request.page_type == 'index' %}
+    #shopify-section-{{ section.id }} .cb-header { border-bottom: 0; }
+  {% endif %}
+{% endstyle %}
+<script src="{{ 'crumbelle-header.js' | asset_url }}" defer></script>
+<crumbelle-header>
+<header class="cb-header">
+  {% if section.settings.show_announcement and section.settings.announcement != blank %}
+    <div class="cb-announcement">{{ section.settings.announcement | escape }}</div>
+  {% endif %}
+  <div class="cb-header-inner">
+    <div class="cb-brand-row">
+      <a class="cb-brand" href="{{ routes.root_url }}" aria-label="{{ section.settings.brand_name | escape }} — Home">
+        {% if section.settings.logo != blank %}
+          {{ section.settings.logo | image_url: width: 800 | image_tag: class: 'cb-logo-image', loading: 'eager', alt: section.settings.brand_name }}
+        {% else %}
+          <img src="{{ 'crumbelle-logo-artisan-baking.svg' | asset_url }}" class="cb-logo-image" width="329" height="166" alt="{{ section.settings.brand_name | escape }}" loading="eager">
+        {% endif %}
+      </a>
+      <div class="cb-header-actions">
+        {% if section.settings.show_search %}
+          <a class="cb-icon-link" href="{{ routes.search_url }}" aria-label="Search products" data-cb-search-open aria-haspopup="dialog" aria-controls="cb-search-{{ section.id }}">
+            {{ 'icon-search.svg' | inline_asset_content }}
+          </a>
+        {% endif %}
+        <a class="cb-icon-link cb-cart" href="{{ routes.cart_url }}" aria-label="Shopping bag, {{ cart.item_count }} items">
+          {{ 'icon-cart.svg' | inline_asset_content }}
+          {% if cart.item_count > 0 %}<span class="cb-cart-count">{{ cart.item_count }}</span>{% endif %}
+        </a>
+        <button class="cb-menu-toggle" type="button" aria-expanded="false" aria-controls="cb-navigation-{{ section.id }}" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="cb-menu-bars" d="M3 6h18M3 12h18M3 18h18"/><path class="cb-menu-close" d="m5 5 14 14M19 5 5 19"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="cb-navigation-row" id="cb-navigation-{{ section.id }}">
+      <nav class="cb-navigation" aria-label="Main navigation">
+        {% if section.settings.menu != blank %}
+          {% for link in section.settings.menu.links %}
+            {% assign nav_title = link.title | strip | downcase %}
+            
+            <a href="{{ link.url }}" class="cb-nav-link{% if link.current %} is-current{% endif %}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+          {% endfor %}
+        {% else %}
+          {% for block in section.blocks %}
+            
+            {% assign destination = block.settings.link %}
+            {% if destination == blank %}
+              {% case block.settings.destination %}
+                {% when 'home' %}{% assign destination = routes.root_url %}
+                {% when 'menu' %}{% assign destination = routes.all_products_collection_url | append: '?view=menu' %}
+                {% when 'order' %}{% assign destination = '/pages/order' %}
+                {% when 'contact' %}{% assign destination = '/pages/contact' %}
+              {% endcase %}
+            {% endif %}
+            {% assign destination_path = destination | split: '?' | first %}
+            <a href="{{ destination }}" class="cb-nav-link{% if request.path == destination_path %} is-current{% endif %}"{% if request.path == destination_path %} aria-current="page"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</a>
+          {% endfor %}
+        {% endif %}
+      </nav>
+    </div>
+  </div>
+</header>
+{% if section.settings.show_search %}{% render 'crumbelle-search', search_id: section.id %}{% endif %}
+</crumbelle-header>
+{% schema %}
+{
+  "name": "Crumbelle header",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Logo and branding"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image",
+      "info": "Optional. Replaces the temporary text wordmark."
+    },
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Brand name",
+      "default": "Crumbelle"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "Artisan Baking"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show search icon",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Navigation"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation menu",
+      "info": "Leave empty to use the editable link blocks below."
+    },
+    {
+      "type": "header",
+      "content": "Colours"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#fff5e9"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Logo and button",
+      "default": "#690d19"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Navigation text",
+      "default": "#211411"
+    },
+    {
+      "type": "color",
+      "id": "gold",
+      "label": "Gold accents",
+      "default": "#bf9953"
+    },
+    {
+      "type": "header",
+      "content": "Optional top bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_announcement",
+      "label": "Show announcement bar",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "announcement",
+      "label": "Announcement",
+      "default": "Handmade with love · Local pickup in Okotoks"
+    },
+    {
+      "type": "header",
+      "content": "Design controls"
+    },
+    {
+      "type": "paragraph",
+      "content": "Size and spacing values of 0 keep the original responsive design. Blank colours keep the original colours."
+    },
+    {
+      "type": "checkbox",
+      "id": "edit_body_font",
+      "label": "Use custom body font",
+      "default": false
+    },
+    {
+      "type": "font_picker",
+      "id": "edit_body_family",
+      "label": "Body font",
+      "default": "lato_n4"
+    },
+    {
+      "type": "range",
+      "id": "edit_body_size",
+      "label": "Desktop / tablet: body size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_body_size_mobile",
+      "label": "Mobile: body size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "edit_body_color",
+      "label": "Body text"
+    },
+    {
+      "type": "color",
+      "id": "edit_border_color",
+      "label": "Borders / accents"
+    },
+    {
+      "type": "range",
+      "id": "edit_top",
+      "label": "Desktop / tablet: Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_top_mobile",
+      "label": "Mobile: Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_bottom",
+      "label": "Desktop / tablet: Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_bottom_mobile",
+      "label": "Mobile: Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "logo_size",
+      "label": "Logo width",
+      "min": 0,
+      "max": 300,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "logo_size_mobile",
+      "label": "Mobile logo width",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Navigation link",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Menu"
+        },
+        {
+          "type": "select",
+          "id": "destination",
+          "label": "Default destination",
+          "options": [
+            {
+              "value": "home",
+              "label": "Home"
+            },
+            {
+              "value": "menu",
+              "label": "Menu / products"
+            },
+            {
+              "value": "order",
+              "label": "Order / products"
+            },
+            {
+              "value": "contact",
+              "label": "Contact"
+            }
+          ],
+          "default": "menu"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Custom link",
+          "info": "Overrides the default destination."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Crumbelle header",
+      "blocks": [
+        {
+          "type": "link",
+          "settings": {
+            "label": "Home",
+            "destination": "home"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Menu",
+            "destination": "menu"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Order",
+            "destination": "order"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Contact",
+            "destination": "contact"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,21 @@
+.cb-privacy{background:#fff5e9;color:#690d19;padding:64px 32px 72px;font-family:'Lato',Arial,sans-serif}
+.cb-privacy-layout{max-width:900px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
+.cb-privacy-aside{padding:26px 0}
+.cb-privacy-eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;margin:0 0 18px}
+.cb-privacy-aside h2{font:400 42px/1.15 'Great Vibes',cursive;margin:0 0 22px;color:inherit}
+.cb-privacy-aside>p:not(.cb-privacy-eyebrow){font-size:14px;line-height:1.7;color:#674d43}
+.cb-privacy a,.cb-privacy a:hover,.cb-privacy a:focus-visible{color:#690d19;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+.cb-privacy a *{text-decoration:none}
+.cb-privacy-aside>a{font-size:13px;text-decoration:none}
+.cb-privacy-contact{display:flex;align-items:center;gap:10px;margin-top:22px;min-height:44px;font-weight:700}
+.cb-privacy-contact span{transition:transform .2s ease}
+.cb-privacy-contact:hover span{transform:translateX(3px)}
+.cb-privacy-content{min-width:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#49342c;font-family:'Lato',Arial,sans-serif;font-size:16px;font-weight:400;line-height:1.85;letter-spacing:normal;overflow-wrap:anywhere}
+.cb-privacy-content h1,.cb-privacy-content h2,.cb-privacy-content h3{font-family:'Lato',Arial,sans-serif;font-weight:700;font-style:normal;letter-spacing:normal;text-transform:none;color:#690d19;line-height:1.4;margin:36px 0 14px}
+.cb-privacy-content h1{font-size:26px}.cb-privacy-content h2{font-size:22px}.cb-privacy-content h3{font-size:18px}
+.cb-privacy-content>:first-child{margin-top:0}.cb-privacy-content>:last-child{margin-bottom:0}
+.cb-privacy-content p{margin:0 0 20px}.cb-privacy-content ul,.cb-privacy-content ol{padding-left:22px;margin-bottom:20px}.cb-privacy-content li{margin-bottom:8px}
+.cb-privacy a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(max-width:989px){.cb-privacy-layout{gap:30px}}
+@media(max-width:749px){.cb-privacy{padding:36px 20px 44px}.cb-privacy-layout{grid-template-columns:1fr;gap:24px}.cb-privacy-content{font-size:15px;line-height:1.8}.cb-privacy-content h2{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.cb-privacy-contact span{transition:none}}

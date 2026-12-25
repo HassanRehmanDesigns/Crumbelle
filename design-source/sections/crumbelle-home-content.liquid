@@ -1,0 +1,863 @@
+{% assign section_heading = section.settings.heading %}
+{% assign section_description = section.settings.description %}
+{% if section.settings.menu_mode and section.settings.layout == 'boxes' %}
+  {% assign section_description = section_description | remove: 'A delicious assortment of our handmade, regular-sized cookies, packaged beautifully for the season.' | remove: '<p></p>' %}
+{% endif %}
+{% if section.settings.layout == 'seasonal' %}
+  {% assign old_heading = section_heading | strip | downcase %}
+  {% if old_heading == 'other seasonal favourites' or old_heading == 'other seasonal favorites' or old_heading == 'mrs. clause kitchen' %}{% assign section_heading = 'Mrs. Claus Kitchen' %}{% endif %}
+  {% assign old_description = section_description | strip_html | strip %}
+  {% if old_description == 'More small-batch favourites to make the season sweeter.' %}{% assign section_description = '<p>Christmas squares and holiday treats, available to add to any cookie box.</p>' %}{% endif %}
+{% endif %}
+{% render 'crumbelle-section-design', section: section %}
+{{ 'crumbelle-home-content.css' | asset_url | stylesheet_tag }}
+{% style %}
+  #shopify-section-{{ section.id }} { --home-bg: {{ section.settings.background }}; --home-wine: {{ section.settings.text_color }}; }
+
+@media(min-width:750px){#shopify-section-{{ section.id }} .cb-menu-section-divider{margin-bottom:{{ section.settings.menu_divider_gap }}px}}
+@media(max-width:749px){#shopify-section-{{ section.id }} .cb-menu-section-divider{margin-bottom:{{ section.settings.menu_divider_gap_mobile }}px}}
+{% endstyle %}
+{% assign menu_collection_boxes = false %}
+{% if section.settings.menu_mode and section.settings.layout == 'boxes' %}{% assign menu_collection_boxes = true %}{% endif %}
+<section class="cb-home-section cb-home-{{ section.settings.layout }}{% if section.settings.menu_mode and section.settings.layout == 'treats' %} cb-menu-content{% endif %}{% if menu_collection_boxes %} cb-menu-box-collection{% endif %}" aria-labelledby="cb-home-title-{{ section.id }}">
+  <div class="cb-home-wrap">
+    {% if section.settings.menu_mode and section.settings.layout == 'treats' and section.settings.show_menu_divider %}
+      <div class="cb-menu-section-divider" aria-hidden="true">
+        <svg viewBox="0 0 64 56" fill="none"><path d="M32 48C25 40 8 30 8 17 8 5 24 3 32 15 40 3 56 5 56 17c0 13-18 25-28 34" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    {% endif %}
+    {% if section.settings.eyebrow != blank %}<p class="cb-home-eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
+    {% if section.settings.layout == 'boxes' and section.settings.show_sprigs %}
+      <div class="cb-home-heading-decorated">
+        <img class="cb-heading-sprig" src="{% if section.settings.sprig_image != blank %}{{ section.settings.sprig_image | image_url: width: 480 }}{% else %}{{ 'crumbelle-heading-sprig.png' | asset_url }}{% endif %}" width="120" height="40" alt="" loading="lazy">
+        <h2 class="cb-home-title" id="cb-home-title-{{ section.id }}">{{ section_heading | escape }}</h2>
+        <img class="cb-heading-sprig cb-heading-sprig--right" src="{% if section.settings.sprig_image != blank %}{{ section.settings.sprig_image | image_url: width: 480 }}{% else %}{{ 'crumbelle-heading-sprig.png' | asset_url }}{% endif %}" width="120" height="40" alt="" loading="lazy">
+      </div>
+    {% else %}
+      <h2 class="cb-home-title" id="cb-home-title-{{ section.id }}">{{ section_heading | escape }}</h2>
+    {% endif %}
+    {% if section_description != blank or section.settings.layout == 'boxes' %}<div class="cb-home-intro">{{ section_description }}{% if section.settings.layout == 'boxes' %}{% render 'crumbelle-extra-treats', section: section %}{% endif %}</div>{% endif %}
+    {% if section.settings.layout == 'boxes' %}
+      {% assign fixed_box_handles = 'small-box,medium-box,large-box' | split: ',' %}
+      <div class="cb-home-grid cb-box-grid-three">
+        {% for box_handle in fixed_box_handles %}
+          {% assign box_product = all_products[box_handle] %}
+          {% if box_product != blank %}{% render 'crumbelle-menu-box-card', box_product: box_product, section: section %}{% endif %}
+        {% endfor %}
+      </div>
+    {% elsif section.settings.menu_mode and section.settings.layout == 'treats' %}
+      {% assign cookie_collection = section.settings.cookie_collection | default: collections['cookies'] %}
+      {% paginate collections.all.products by 250 %}
+        <div class="cb-home-grid">
+          {% for cookie_product in collections.all.products %}
+            {% assign include_cookie = false %}
+            {% if cookie_product.collections.size == 0 %}{% assign include_cookie = true %}{% endif %}
+            {% for product_collection in cookie_product.collections %}
+              {% if cookie_collection != blank and product_collection.id == cookie_collection.id %}{% assign include_cookie = true %}{% break %}{% endif %}
+            {% endfor %}
+            {% if include_cookie %}{% render 'crumbelle-menu-cookie-card', cookie_product: cookie_product, section: section %}{% endif %}
+          {% endfor %}
+        </div>
+        {% if paginate.pages > 1 %}<nav class="cb-menu-box-pagination" aria-label="More menu products">{{ paginate | default_pagination }}</nav>{% endif %}
+      {% endpaginate %}
+    {% elsif section.settings.menu_mode and section.settings.layout == 'seasonal' %}
+      {% assign seasonal_collection = section.settings.seasonal_collection | default: collections['seasonal-favourites'] %}
+      {% if seasonal_collection == blank %}
+        {% for candidate_collection in collections %}
+          {% assign candidate_title = candidate_collection.title | handleize %}
+          {% if candidate_title == 'seasonal-favourites' %}{% assign seasonal_collection = candidate_collection %}{% break %}{% endif %}
+        {% endfor %}
+      {% endif %}
+      {% if seasonal_collection != blank %}
+        {% paginate seasonal_collection.products by 250 %}
+          <div class="cb-home-grid">
+            {% for seasonal_product in seasonal_collection.products %}{% render 'crumbelle-menu-seasonal-card', seasonal_product: seasonal_product, section: section %}{% endfor %}
+          </div>
+          {% if paginate.pages > 1 %}<nav class="cb-menu-box-pagination" aria-label="Seasonal favourites pages">{{ paginate | default_pagination }}</nav>{% endif %}
+        {% endpaginate %}
+      {% elsif request.design_mode %}
+        <p>Select the Seasonal Favourites collection in this section's settings.</p>
+      {% endif %}
+    {% elsif section.settings.layout == 'treats' %}
+      {% assign cookie_collection = section.settings.cookie_collection | default: collections['cookies'] %}
+      {% paginate collections.all.products by 250 %}
+        {% assign newest_products = collections.all.products | sort: 'created_at' | reverse %}
+        {% assign home_cookie_count = 0 %}
+        <div class="cb-home-grid">
+          {% for cookie_product in newest_products %}
+            {% assign include_cookie = false %}
+            {% if cookie_product.collections.size == 0 %}{% assign include_cookie = true %}{% endif %}
+            {% for product_collection in cookie_product.collections %}
+              {% if cookie_collection != blank and product_collection.id == cookie_collection.id %}{% assign include_cookie = true %}{% break %}{% endif %}
+            {% endfor %}
+            {% if include_cookie %}
+              {% render 'crumbelle-menu-cookie-card', cookie_product: cookie_product, section: section %}
+              {% assign home_cookie_count = home_cookie_count | plus: 1 %}
+              {% if home_cookie_count == 6 %}{% break %}{% endif %}
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endpaginate %}
+    {% elsif section.settings.layout == 'seasonal' %}
+      {% assign seasonal_collection = section.settings.seasonal_collection | default: collections['seasonal-favourites'] %}
+      {% if seasonal_collection != blank %}
+        {% paginate seasonal_collection.products by 250 %}
+          {% assign newest_seasonal_products = seasonal_collection.products | sort: 'created_at' | reverse %}
+          <div class="cb-home-grid">
+            {% for seasonal_product in newest_seasonal_products limit: 4 %}{% render 'crumbelle-menu-seasonal-card', seasonal_product: seasonal_product, section: section %}{% endfor %}
+          </div>
+        {% endpaginate %}
+      {% elsif request.design_mode %}
+        <p>Select the Seasonal Favourites collection in this section's settings.</p>
+      {% endif %}
+    {% else %}
+    <div class="cb-home-grid">
+      {% assign home_block_limit = section.blocks.size %}
+      {% if section.settings.layout == 'treats' %}{% assign home_block_limit = 6 %}{% endif %}
+      {% if section.settings.layout == 'seasonal' %}{% assign home_block_limit = 4 %}{% endif %}
+      {% for block in section.blocks limit: home_block_limit %}
+        {% assign item_product = block.settings.product %}
+        {% if item_product == blank %}
+          {% assign item_handle = block.settings.title | handleize %}
+          {% assign item_product = all_products[item_handle] %}
+        {% endif %}
+        {% assign item_title = block.settings.title %}
+        {% assign item_image = block.settings.image %}
+        {% assign item_url = block.settings.link %}
+        {% if item_url == blank %}
+          {% assign preview_handle = block.settings.title | handleize %}
+          {% assign item_url = routes.all_products_collection_url | append: '?view=product-' | append: preview_handle %}
+        {% endif %}
+        {% if item_product != blank %}
+          {% assign item_title = item_product.title %}
+          {% assign item_image = item_product.featured_image %}
+          {% if item_product.type == 'Cookie Box' and item_product.tags contains 'placeholder' %}{% assign item_image = block.settings.image %}{% endif %}
+          {% assign item_url = item_product.url %}
+        {% endif %}
+        {% if block.settings.image != blank %}{% assign item_image = block.settings.image %}{% endif %}
+        {% if block.settings.use_custom_title and block.settings.title != blank %}{% assign item_title = block.settings.title %}{% endif %}
+        {% if block.settings.link != blank %}{% assign item_url = block.settings.link %}{% endif %}
+        {% assign cookie_sold_out = false %}
+        {% if section.settings.layout == 'treats' and item_product != blank and item_product.available == false %}
+          {% assign cookie_sold_out = true %}
+        {% endif %}
+        {% if section.settings.layout == 'boxes' and item_product != blank and item_product.available == false %}
+          {% assign cookie_sold_out = true %}
+        {% endif %}
+        {% if section.settings.layout == 'seasonal' and item_product != blank and item_product.available == false %}
+          {% assign cookie_sold_out = true %}
+        {% endif %}
+        {% assign block_card_id = 'cb-block-' | append: section.id | append: '-' | append: block.id %}
+        {% render 'crumbelle-card-design', card_block: block, card_id: block_card_id %}
+        <article id="{{ block_card_id }}" class="cb-home-card{% if cookie_sold_out %} cb-cookie-sold-out{% endif %}" {{ block.shopify_attributes }}>
+          {% if section.settings.layout == 'steps' %}
+            <span class="cb-step-number">{{ forloop.index | prepend: '0' }}</span>
+          {% else %}
+            <a class="cb-home-image-link" href="{{ item_url }}" aria-label="{{ item_title | escape }}">
+              {% if item_image != blank %}
+                {{ item_image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '250, 400, 600, 800', sizes: '(max-width: 749px) 50vw, 30vw', alt: item_title }}
+              {% elsif section.settings.layout == 'treats' %}
+                {% assign tile_x = forloop.index0 | modulo: 3 | times: 50 %}
+                {% assign tile_y = forloop.index0 | divided_by: 3 | times: 100 %}
+                <span class="cb-home-tile cb-cookie-tile" role="img" aria-label="{{ item_title | escape }}" style="background-position:{{ tile_x }}% {{ tile_y }}%"></span>
+              {% elsif section.settings.layout == 'seasonal' %}
+                {% assign tile_x = forloop.index0 | modulo: 4 | times: 33.333333 %}
+                <span class="cb-home-tile cb-seasonal-tile" role="img" aria-label="{{ item_title | escape }}" style="background-position:{{ tile_x }}% center"></span>
+              {% elsif section.settings.layout == 'boxes' %}
+                {% assign box_size = block.settings.placeholder_box | default: 'auto' %}
+                {% assign box_position = forloop.index0 | modulo: 3 | times: 50 %}
+                {% case box_size %}
+                  {% when 'small' %}{% assign box_position = 0 %}
+                  {% when 'medium' %}{% assign box_position = 50 %}
+                  {% when 'large' %}{% assign box_position = 100 %}
+                {% endcase %}
+                <span class="cb-home-tile cb-gift-box-tile cb-gift-box-{{ box_position }}" role="img" aria-label="{{ item_title | escape }} — cookie gift box with a burgundy bow and Crumbelle label"></span>
+              {% else %}
+                <img src="{{ 'crumbelle-holiday-hero-tablet-v2.png' | asset_url }}" alt="Holiday cookie gift boxes — placeholder photograph" width="1448" height="1086" loading="lazy">
+              {% endif %}
+              {% if cookie_sold_out %}<span class="cb-cookie-sold-out-badge">Sold out</span>{% endif %}
+            </a>
+          {% endif %}
+          <div class="cb-home-card-content">
+            <h3>{% if section.settings.layout != 'steps' %}<a href="{{ item_url }}">{% endif %}{{ item_title | escape }}{% if section.settings.layout != 'steps' %}</a>{% endif %}</h3>
+            {% if section.settings.layout == 'boxes' %}
+              {% assign cookie_count = block.settings.cookie_count %}
+              {% if cookie_count == blank %}{% assign cookie_count = forloop.index | times: 6 | append: ' Cookies' %}{% endif %}
+              <p class="cb-box-cookie-count">{{ cookie_count | escape }}</p>
+              {% if item_product != blank %}<a class="cb-home-price" href="{{ item_url }}" aria-label="{{ item_title | escape }}, {{ item_product.price | money | escape }}">{{ item_product.price | money }}</a>
+              {% elsif block.settings.price != blank %}<a class="cb-home-price" href="{{ item_url }}" aria-label="{{ item_title | escape }}, {{ block.settings.price | escape }}">{{ block.settings.price | escape }}</a>{% endif %}
+            {% else %}
+              {% if block.settings.text != blank %}<p>{{ block.settings.text | escape }}</p>{% endif %}
+              {% unless section.settings.layout == 'treats' %}
+              {% if item_product != blank %}<span class="cb-home-price">{{ item_product.price | money }}</span>
+              {% elsif block.settings.price != blank %}<span class="cb-home-price">{{ block.settings.price | escape }}</span>{% endif %}
+              {% endunless %}
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% assign home_button_label = section.settings.button_label %}
+    {% assign home_button_check = home_button_label | strip | downcase %}
+    {% if home_button_check == 'order now' %}{% assign home_button_label = 'Pre-order Now' %}{% endif %}
+    {% if home_button_label != blank %}<a class="cb-home-button" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ home_button_label | escape }}</a>{% endif %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Crumbelle home section",
+  "max_blocks": 50,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "menu_mode",
+      "label": "Compact holiday menu styling",
+      "default": false
+    },
+    {
+      "type": "collection",
+      "id": "box_collection",
+      "label": "Menu: Cookie Box collection",
+      "info": "Legacy setting. Gift boxes now display only small-box, medium-box and large-box on both Home and Menu, regardless of collection."
+    },
+    {
+      "type": "collection",
+      "id": "cookie_collection",
+      "label": "Cookies collection",
+      "info": "Home shows the six newest eligible products; menu shows all. Products without a collection are included too. Defaults to cookies."
+    },
+    {
+      "type": "collection",
+      "id": "seasonal_collection",
+      "label": "Seasonal Favourites collection",
+      "info": "Home shows the four newest products; menu shows all. Defaults to seasonal-favourites."
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "boxes",
+          "label": "Gift box cards"
+        },
+        {
+          "value": "treats",
+          "label": "Cookie varieties"
+        },
+        {
+          "value": "seasonal",
+          "label": "Seasonal favourites"
+        },
+        {
+          "value": "steps",
+          "label": "Ordering steps"
+        }
+      ],
+      "default": "boxes"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Christmas Cookie Boxes"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "text",
+      "id": "card_link_label",
+      "label": "Gift box link label",
+      "default": "Choose your box"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Section button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Section button link"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#fff5e9"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Heading and accents",
+      "default": "#690d19"
+    },
+    {
+      "type": "header",
+      "content": "Design controls"
+    },
+    {
+      "type": "paragraph",
+      "content": "Size and spacing values of 0 keep the original responsive design. Blank colours keep the original colours."
+    },
+    {
+      "type": "checkbox",
+      "id": "edit_heading_font",
+      "label": "Use custom heading font",
+      "default": false
+    },
+    {
+      "type": "font_picker",
+      "id": "edit_heading_family",
+      "label": "Heading font",
+      "default": "lato_n4"
+    },
+    {
+      "type": "checkbox",
+      "id": "edit_body_font",
+      "label": "Use custom body font",
+      "default": false
+    },
+    {
+      "type": "font_picker",
+      "id": "edit_body_family",
+      "label": "Body font",
+      "default": "lato_n4"
+    },
+    {
+      "type": "range",
+      "id": "edit_heading_size",
+      "label": "Desktop / tablet: heading size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_heading_size_mobile",
+      "label": "Mobile: heading size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_body_size",
+      "label": "Desktop / tablet: body size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_body_size_mobile",
+      "label": "Mobile: body size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_eyebrow_size",
+      "label": "Desktop / tablet: eyebrow size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_eyebrow_size_mobile",
+      "label": "Mobile: eyebrow size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_card_size",
+      "label": "Desktop / tablet: card size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_card_size_mobile",
+      "label": "Mobile: card size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_price_size",
+      "label": "Desktop / tablet: price size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_price_size_mobile",
+      "label": "Mobile: price size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_button_size",
+      "label": "Desktop / tablet: button size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_button_size_mobile",
+      "label": "Mobile: button size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "edit_body_color",
+      "label": "Body text"
+    },
+    {
+      "type": "color",
+      "id": "edit_button_color",
+      "label": "Button background"
+    },
+    {
+      "type": "color",
+      "id": "edit_button_text_color",
+      "label": "Button text"
+    },
+    {
+      "type": "color",
+      "id": "edit_border_color",
+      "label": "Borders / accents"
+    },
+    {
+      "type": "color",
+      "id": "edit_badge_color",
+      "label": "Sold out badge"
+    },
+    {
+      "type": "color",
+      "id": "edit_card_color",
+      "label": "Card background"
+    },
+    {
+      "type": "range",
+      "id": "edit_top",
+      "label": "Desktop / tablet: Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_top_mobile",
+      "label": "Mobile: Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_bottom",
+      "label": "Desktop / tablet: Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_bottom_mobile",
+      "label": "Mobile: Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_gap",
+      "label": "Desktop / tablet: Grid gap",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_gap_mobile",
+      "label": "Mobile: Grid gap",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sprigs",
+      "label": "Show heading leaves",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "sprig_image",
+      "label": "Heading leaves image"
+    },
+    {
+      "type": "range",
+      "id": "sprig_size",
+      "label": "Leaves width: desktop",
+      "min": 40,
+      "max": 240,
+      "step": 5,
+      "unit": "px",
+      "default": 160
+    },
+    {
+      "type": "range",
+      "id": "sprig_size_mobile",
+      "label": "Leaves width: mobile",
+      "min": 30,
+      "max": 110,
+      "step": 5,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "checkbox",
+      "id": "show_menu_divider",
+      "label": "Show menu heart divider",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "menu_divider_gap",
+      "label": "Desktop / tablet: gap below menu divider",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "menu_divider_gap_mobile",
+      "label": "Mobile: gap below menu divider",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "default": 44,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Christmas box extra treats"
+    },
+    {
+      "type": "text",
+      "id": "extra_treats_heading",
+      "label": "Extra treats heading",
+      "default": "A little surprise from the elves \ud83c\udf84"
+    },
+    {
+      "type": "textarea",
+      "id": "extra_treats_text",
+      "label": "Extra treats text",
+      "default": "The Crumbelle elves are tucking a few surprise treats into every Christmas cookie box. Pick your box and see what they leave inside."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Shopify product",
+          "info": "For collection cards, select the product this block customises. Other collection products still appear automatically."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Placeholder or custom image"
+        },
+        {
+          "type": "select",
+          "id": "placeholder_box",
+          "label": "Default gift box image",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Automatic by card position"
+            },
+            {
+              "value": "small",
+              "label": "Small box"
+            },
+            {
+              "value": "medium",
+              "label": "Medium box"
+            },
+            {
+              "value": "large",
+              "label": "Large box"
+            }
+          ],
+          "default": "auto"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Cookie box"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description"
+        },
+        {
+          "type": "text",
+          "id": "cookie_count",
+          "label": "Cookie count",
+          "info": "Gift box cards only, for example: 6 Cookies."
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Placeholder price"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "checkbox",
+          "id": "use_custom_title",
+          "label": "Use custom title instead of product title",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Individual card design"
+        },
+        {
+          "type": "paragraph",
+          "content": "0 sizes and blank colours keep the section design. Real prices and stock are edited in Shopify Products."
+        },
+        {
+          "type": "checkbox",
+          "id": "custom_font",
+          "label": "Use custom title font",
+          "default": false
+        },
+        {
+          "type": "font_picker",
+          "id": "title_font",
+          "label": "Title font",
+          "default": "lato_n4"
+        },
+        {
+          "type": "range",
+          "id": "title_size",
+          "label": "Desktop / tablet: Title size",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 0,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "title_size_mobile",
+          "label": "Mobile: Title size",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 0,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "count_size",
+          "label": "Desktop / tablet: Cookie count size",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 0,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "count_size_mobile",
+          "label": "Mobile: Cookie count size",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 0,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "price_size",
+          "label": "Desktop / tablet: Price size",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 0,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "price_size_mobile",
+          "label": "Mobile: Price size",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 0,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "text_size",
+          "label": "Desktop / tablet: Description size",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 0,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "text_size_mobile",
+          "label": "Mobile: Description size",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 0,
+          "unit": "px"
+        },
+        {
+          "type": "color",
+          "id": "title_colour",
+          "label": "Title colour"
+        },
+        {
+          "type": "color",
+          "id": "text_colour",
+          "label": "Description / cookie count colour"
+        },
+        {
+          "type": "color",
+          "id": "card_background",
+          "label": "Card background"
+        },
+        {
+          "type": "color",
+          "id": "price_background",
+          "label": "Price pill background"
+        },
+        {
+          "type": "color",
+          "id": "price_colour",
+          "label": "Price colour"
+        },
+        {
+          "type": "color",
+          "id": "badge_background",
+          "label": "Sold out badge background"
+        },
+        {
+          "type": "select",
+          "id": "image_fit",
+          "label": "Custom image fit",
+          "options": [
+            {
+              "value": "original",
+              "label": "Original"
+            },
+            {
+              "value": "contain",
+              "label": "Show full image"
+            },
+            {
+              "value": "cover",
+              "label": "Fill frame"
+            }
+          ],
+          "default": "original"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Crumbelle home section",
+      "blocks": [
+        {
+          "type": "item"
+        },
+        {
+          "type": "item"
+        },
+        {
+          "type": "item"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

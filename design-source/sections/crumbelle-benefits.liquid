@@ -1,0 +1,265 @@
+{% render 'crumbelle-section-design', section: section %}
+{{ 'crumbelle-benefits.css' | asset_url | stylesheet_tag }}
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --benefit-background: {{ section.settings.background }};
+    --benefit-icon: {{ section.settings.icon_color }};
+    --benefit-text: {{ section.settings.text_color }};
+    --benefit-divider: {{ section.settings.divider_color }};
+  }
+{% endstyle %}
+<section class="cb-benefits" aria-label="{{ section.settings.accessible_label | escape }}">
+  <div class="cb-benefits-grid">
+    {% for block in section.blocks %}
+      <div class="cb-benefit" {{ block.shopify_attributes }}>
+        {% if block.settings.image != blank %}
+          {{ block.settings.image | image_url: width: 160 | image_tag: class: 'cb-benefit-icon', loading: 'lazy', alt: '' }}
+        {% else %}
+          <svg class="cb-benefit-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              {% case block.settings.icon %}
+                {% when 'whisk' %}
+                  <path d="m25 39-15 17c-3 3-7-1-4-4l17-15m0 0c-5-7 0-18 8-25C41 3 51 2 55 7c5 5 1 15-8 23-8 8-18 12-24 7Z"/>
+                  <path d="M24 37C22 28 38 8 53 6M24 37C34 39 54 21 56 10M24 37 53 7"/>
+                {% when 'heart' %}
+                  <path d="M32 54C25 45 7 33 7 20 7 6 25 3 32 16 40 3 57 6 57 20c0 13-18 25-25 34Z"/>
+                {% when 'leaf' %}
+                  <path d="M15 49C1 26 27 13 55 6c-1 29-12 54-36 45M9 58 44 22M22 43l-2-12m10 4 12-1M32 33l-1-11"/>
+                {% when 'gift' %}
+                  <path d="M8 23h48v11H8ZM12 34v24h40V34M28 23v35m8-35v35M32 22C8 24 14 3 23 9c5 3 7 9 9 13Zm0 0C56 24 50 3 41 9c-5 3-7 9-9 13Z"/>
+              {% endcase %}
+            </g>
+          </svg>
+        {% endif %}
+        <p class="cb-benefit-label">{{ block.settings.label | escape | newline_to_br }}</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Crumbelle benefits",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "accessible_label",
+      "label": "Accessible section label",
+      "default": "The Crumbelle difference"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#fff5e9"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon colour",
+      "default": "#690d19"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text colour",
+      "default": "#49342c"
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Divider colour",
+      "default": "#bf9953"
+    },
+    {
+      "type": "header",
+      "content": "Design controls"
+    },
+    {
+      "type": "paragraph",
+      "content": "Size and spacing values of 0 keep the original responsive design. Blank colours keep the original colours."
+    },
+    {
+      "type": "checkbox",
+      "id": "edit_body_font",
+      "label": "Use custom body font",
+      "default": false
+    },
+    {
+      "type": "font_picker",
+      "id": "edit_body_family",
+      "label": "Body font",
+      "default": "lato_n4"
+    },
+    {
+      "type": "range",
+      "id": "edit_body_size",
+      "label": "Desktop / tablet: body size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_body_size_mobile",
+      "label": "Mobile: body size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "edit_body_color",
+      "label": "Body text"
+    },
+    {
+      "type": "color",
+      "id": "edit_border_color",
+      "label": "Borders / accents"
+    },
+    {
+      "type": "range",
+      "id": "edit_top",
+      "label": "Desktop / tablet: Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_top_mobile",
+      "label": "Mobile: Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_bottom",
+      "label": "Desktop / tablet: Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_bottom_mobile",
+      "label": "Mobile: Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Icon size",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "icon_size_mobile",
+      "label": "Mobile icon size",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "whisk",
+              "label": "Whisk"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "leaf",
+              "label": "Leaf"
+            },
+            {
+              "value": "gift",
+              "label": "Gift"
+            }
+          ],
+          "default": "heart"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Custom icon image",
+          "info": "Optional. Replaces the selected icon."
+        },
+        {
+          "type": "textarea",
+          "id": "label",
+          "label": "Label",
+          "default": "Quality\nIngredients"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Crumbelle benefits",
+      "blocks": [
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "whisk",
+            "label": "Baked\nFrom Scratch"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "heart",
+            "label": "Quality\nIngredients"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "leaf",
+            "label": "Small\nBatch"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "gift",
+            "label": "Perfect\nfor Gifting"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

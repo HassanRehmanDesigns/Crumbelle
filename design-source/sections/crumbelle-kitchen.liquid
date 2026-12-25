@@ -1,0 +1,246 @@
+{% render 'crumbelle-section-design', section: section %}
+{{ 'crumbelle-kitchen.css' | asset_url | stylesheet_tag }}
+<section style="background:{{ section.settings.background }};color:{{ section.settings.text_color }}" class="cb-kitchen" aria-labelledby="cb-kitchen-title-{{ section.id }}">
+  <div class="cb-kitchen-wrap">
+    <div class="cb-kitchen-photo">
+      {% if section.settings.image != blank %}
+        {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '480, 750, 1100, 1600', sizes: '(max-width: 749px) 100vw, 55vw', alt: section.settings.image_alt }}
+      {% else %}
+        <img src="{{ 'kitchen.jpeg' | asset_url }}" width="1600" height="1200" loading="lazy" alt="{{ section.settings.image_alt | escape }}">
+      {% endif %}
+    </div>
+    <div class="cb-kitchen-copy">
+      <p class="cb-kitchen-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h2 id="cb-kitchen-title-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      <div class="cb-kitchen-description">{{ section.settings.description }}</div>
+      <p class="cb-kitchen-note">{{ section.settings.note | escape }}</p>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Crumbelle kitchen",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Kitchen photograph"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image description",
+      "default": "The Crumbelle kitchen, with white cabinets, a blue backsplash and a baking mixer on the island."
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Photo caption",
+      "default": "The heart of Crumbelle · Okotoks, Alberta"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small heading",
+      "default": "A peek inside our kitchen"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Where the sweetness begins"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Welcome to the kitchen behind Crumbelle. This is where simple ingredients become little moments of joy, from a fresh batch of cookies to a thoughtfully packed gift box.</p><p>Here in Okotoks, we bake in small batches, taking our time with the details that make every treat feel special. Thank you for making our baking part of your celebrations, gifts and everyday sweet moments.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Design controls"
+    },
+    {
+      "type": "paragraph",
+      "content": "Size and spacing values of 0 keep the original responsive design. Blank colours keep the original colours."
+    },
+    {
+      "type": "checkbox",
+      "id": "edit_heading_font",
+      "label": "Use custom heading font",
+      "default": false
+    },
+    {
+      "type": "font_picker",
+      "id": "edit_heading_family",
+      "label": "Heading font",
+      "default": "lato_n4"
+    },
+    {
+      "type": "checkbox",
+      "id": "edit_body_font",
+      "label": "Use custom body font",
+      "default": false
+    },
+    {
+      "type": "font_picker",
+      "id": "edit_body_family",
+      "label": "Body font",
+      "default": "lato_n4"
+    },
+    {
+      "type": "range",
+      "id": "edit_heading_size",
+      "label": "Desktop / tablet: heading size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_heading_size_mobile",
+      "label": "Mobile: heading size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_body_size",
+      "label": "Desktop / tablet: body size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_body_size_mobile",
+      "label": "Mobile: body size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_eyebrow_size",
+      "label": "Desktop / tablet: eyebrow size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_eyebrow_size_mobile",
+      "label": "Mobile: eyebrow size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "edit_body_color",
+      "label": "Body text"
+    },
+    {
+      "type": "color",
+      "id": "edit_border_color",
+      "label": "Borders / accents"
+    },
+    {
+      "type": "range",
+      "id": "edit_top",
+      "label": "Desktop / tablet: Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_top_mobile",
+      "label": "Mobile: Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_bottom",
+      "label": "Desktop / tablet: Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_bottom_mobile",
+      "label": "Mobile: Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_gap",
+      "label": "Desktop / tablet: Grid gap",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_gap_mobile",
+      "label": "Mobile: Grid gap",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Closing note",
+      "default": "From our kitchen to your sweetest moments."
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#fff5e9"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Heading colour",
+      "default": "#690d19"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Crumbelle kitchen"
+    }
+  ]
+}
+{% endschema %}

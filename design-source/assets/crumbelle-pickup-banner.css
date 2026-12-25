@@ -1,0 +1,15 @@
+.cb-pickup-banner{position:relative;isolation:isolate;overflow:hidden;width:100%;background:var(--pickup-background);background-image:radial-gradient(ellipse at center,#b8322b22,transparent 75%);color:var(--pickup-text);border-top:1px solid #bf995366;border-bottom:1px solid #bf995366}
+.cb-pickup-content{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:22px;min-height:138px;padding:24px 160px;color:inherit;text-decoration:none}
+.cb-pickup-pin{width:39px;height:49px;flex-shrink:0}
+.cb-pickup-text{text-align:center}
+.cb-pickup-text h2,.cb-pickup-text p{font-family:'Great Vibes','Brush Script MT',cursive;font-weight:400;color:inherit;letter-spacing:0;line-height:1.15;margin:0;text-wrap:balance}
+.cb-pickup-text h2{font-size:37px}
+.cb-pickup-text p{font-size:33px;margin-top:2px}
+.cb-pickup-content:focus-visible{outline:2px solid var(--pickup-text);outline-offset:-7px}
+.cb-pickup-greenery{position:absolute;bottom:-6px;width:260px;pointer-events:none;z-index:0}
+.cb-pickup-greenery svg{display:block;width:100%;height:auto}
+.cb-pickup-greenery-left{left:0}
+.cb-pickup-greenery-right{right:0;transform:scaleX(-1)}
+@media(max-width:1100px){.cb-pickup-content{min-height:125px;padding-inline:130px}.cb-pickup-greenery{width:195px}.cb-pickup-text h2{font-size:32px}.cb-pickup-text p{font-size:29px}}
+@media(max-width:749px){.cb-pickup-content{min-height:108px;padding:20px 42px;gap:12px}.cb-pickup-pin{width:28px;height:38px}.cb-pickup-text h2{font-size:27px}.cb-pickup-text p{font-size:25px}.cb-pickup-greenery{width:116px;opacity:.85;bottom:-10px}}
+@media(max-width:359px){.cb-pickup-content{padding-inline:30px;gap:9px}.cb-pickup-text h2{font-size:24px}.cb-pickup-text p{font-size:23px}}

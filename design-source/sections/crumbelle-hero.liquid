@@ -1,0 +1,337 @@
+{% render 'crumbelle-section-design', section: section %}
+{{ 'crumbelle-hero.css' | asset_url | stylesheet_tag }}
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --hero-cream: {{ section.settings.background }};
+    --hero-wine: {{ section.settings.text_color }};
+    --hero-gold: {{ section.settings.accent }};
+  }
+{% endstyle %}
+<section class="cb-hero" aria-labelledby="cb-hero-title-{{ section.id }}">
+  {% if request.page_type == 'index' and section.settings.show_christmas_lights %}{% render 'crumbelle-christmas-lights' %}{% endif %}
+  <picture class="cb-hero-picture">
+    {% if section.settings.tablet_image != blank %}
+      <source media="(min-width: 750px) and (max-width: 1100px)" srcset="{{ section.settings.tablet_image | image_url: width: 1600 }}">
+    {% elsif section.settings.image == blank %}
+      <source media="(min-width: 750px) and (max-width: 1100px)" srcset="{{ 'crumbelle-holiday-hero-tablet-v2.png' | asset_url }}">
+    {% endif %}
+    {% if section.settings.mobile_image != blank %}
+      <source media="(max-width: 749px)" srcset="{{ section.settings.mobile_image | image_url: width: 1000 }}">
+    {% endif %}
+    {% if section.settings.image == blank %}
+      <source media="(max-width: 749px)" srcset="{{ 'crumbelle-holiday-hero-mobile.png' | asset_url }}">
+    {% endif %}
+    {% if section.settings.image != blank %}
+      {{ section.settings.image | image_url: width: 2400 | image_tag: class: 'cb-hero-photo', loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '750, 1100, 1500, 2000, 2400', alt: section.settings.image_alt }}
+    {% else %}
+      <img class="cb-hero-photo" src="{{ 'crumbelle-holiday-hero-wide.png' | asset_url }}" alt="{{ section.settings.image_alt | escape }}" width="2172" height="724" loading="eager" fetchpriority="high">
+    {% endif %}
+  </picture>
+  <div class="cb-hero-inner">
+    <div class="cb-hero-copy">
+      {% if section.settings.eyebrow != blank %}<p class="cb-hero-eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
+      <h1 class="cb-hero-title" id="cb-hero-title-{{ section.id }}">{{ section.settings.heading | escape | newline_to_br }}</h1>
+      <svg class="cb-hero-divider" viewBox="0 0 220 40" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 25c25-5 48-6 78-2m48 0c30-3 53-2 80 2M110 33c-4-9-19-14-17-23 2-9 14-8 17 0 5-9 17-8 17 1-1 9-14 14-17 22Z"/></g></svg>
+      {% if section.settings.description != blank %}<div class="cb-hero-description">{{ section.settings.description }}</div>{% endif %}
+      {% assign hero_button_label = section.settings.button_label %}
+      {% assign hero_button_check = hero_button_label | strip | downcase %}
+      {% if hero_button_check == 'order now' %}{% assign hero_button_label = 'Pre-order Now' %}{% endif %}
+      {% if hero_button_label != blank %}
+        <a class="cb-hero-button" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ hero_button_label | escape }}</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Crumbelle holiday hero",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_christmas_lights",
+      "label": "Show twinkling Christmas lights",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Hero content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small heading",
+      "default": "Homemade"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Main heading",
+      "default": "Christmas\nCookie Boxes"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Artisan cookies, baked from scratch<br/>and beautifully packaged for<br/>the holiday season.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Pre-order Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Photography"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Desktop image",
+      "info": "Leave empty to use the temporary holiday cookie photograph."
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile image",
+      "info": "Optional alternative crop for small screens."
+    },
+    {
+      "type": "image_picker",
+      "id": "tablet_image",
+      "label": "Tablet image",
+      "info": "A 4:3 photograph with empty space on the left works best."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image description",
+      "default": "Christmas cookie gift boxes tied with burgundy ribbons, surrounded by festive greenery"
+    },
+    {
+      "type": "header",
+      "content": "Colours"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#fff5e9"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text and button",
+      "default": "#690d19"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Button border",
+      "default": "#bf9953"
+    },
+    {
+      "type": "header",
+      "content": "Design controls"
+    },
+    {
+      "type": "paragraph",
+      "content": "Size and spacing values of 0 keep the original responsive design. Blank colours keep the original colours."
+    },
+    {
+      "type": "checkbox",
+      "id": "edit_heading_font",
+      "label": "Use custom heading font",
+      "default": false
+    },
+    {
+      "type": "font_picker",
+      "id": "edit_heading_family",
+      "label": "Heading font",
+      "default": "lato_n4"
+    },
+    {
+      "type": "checkbox",
+      "id": "edit_body_font",
+      "label": "Use custom body font",
+      "default": false
+    },
+    {
+      "type": "font_picker",
+      "id": "edit_body_family",
+      "label": "Body font",
+      "default": "lato_n4"
+    },
+    {
+      "type": "range",
+      "id": "edit_heading_size",
+      "label": "Desktop / tablet: heading size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_heading_size_mobile",
+      "label": "Mobile: heading size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_body_size",
+      "label": "Desktop / tablet: body size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_body_size_mobile",
+      "label": "Mobile: body size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_eyebrow_size",
+      "label": "Desktop / tablet: eyebrow size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_eyebrow_size_mobile",
+      "label": "Mobile: eyebrow size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_button_size",
+      "label": "Desktop / tablet: button size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_button_size_mobile",
+      "label": "Mobile: button size",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "edit_body_color",
+      "label": "Body text"
+    },
+    {
+      "type": "color",
+      "id": "edit_button_color",
+      "label": "Button background"
+    },
+    {
+      "type": "color",
+      "id": "edit_button_text_color",
+      "label": "Button text"
+    },
+    {
+      "type": "color",
+      "id": "edit_border_color",
+      "label": "Borders / accents"
+    },
+    {
+      "type": "range",
+      "id": "edit_top",
+      "label": "Desktop / tablet: Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_top_mobile",
+      "label": "Mobile: Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_bottom",
+      "label": "Desktop / tablet: Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "edit_bottom_mobile",
+      "label": "Mobile: Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "hero_height",
+      "label": "Hero height (0 = original)",
+      "min": 0,
+      "max": 1000,
+      "step": 10,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "hero_height_mobile",
+      "label": "Mobile hero height",
+      "min": 0,
+      "max": 1000,
+      "step": 10,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Crumbelle holiday hero"
+    }
+  ]
+}
+{% endschema %}

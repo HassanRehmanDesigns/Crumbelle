@@ -1,0 +1,11 @@
+.cb-contact-hero{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;min-height:360px;padding:48px 24px;background:var(--contact-hero-bg);color:var(--contact-hero-ink);overflow:hidden}
+.cb-contact-hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}
+.cb-contact-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent 0%,#fff5e933 28%,#fff5e955 50%,#fff5e933 72%,transparent 100%)}
+.cb-contact-hero-copy{width:100%;max-width:750px;text-align:center}
+.cb-contact-hero-eyebrow{font:400 10px/1.5 'Lato',Arial,sans-serif;letter-spacing:2.8px;text-transform:uppercase;margin:0 0 16px}
+.cb-contact-hero h1{font:400 clamp(58px,5.4vw,82px)/1.12 'Great Vibes','Brush Script MT',cursive;color:inherit;margin:0;text-wrap:balance}
+.cb-contact-hero-heart{display:block;width:230px;height:36px;margin:10px auto 19px}
+.cb-contact-hero-intro{font:400 15px/1.65 'Lato',Arial,sans-serif;color:#49342c}
+.cb-contact-hero-intro p{margin:0}
+@media(max-width:1100px){.cb-contact-hero{min-height:330px;padding:40px 24px}.cb-contact-hero h1{font-size:68px}.cb-contact-hero-copy{max-width:580px}}
+@media(max-width:749px){.cb-contact-hero{min-height:315px;padding:36px 22px}.cb-contact-hero h1{font-size:57px}.cb-contact-hero-eyebrow{font-size:9px;letter-spacing:2px}.cb-contact-hero-heart{width:195px;height:31px;margin-block:8px 17px}.cb-contact-hero-intro{font-size:13px}.cb-contact-hero::after{background:#fff5e955}}
