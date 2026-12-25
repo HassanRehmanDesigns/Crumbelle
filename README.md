@@ -133,5 +133,5 @@ The underlying **Horizon** theme is by **Shopify**. Crumbelle branding and store
 ---
 
 <p align="center">
-<a href="https://crumbelle.ca/"><img src="./docs/explore-storefront.svg" width="190" height="40" alt="Explore the storefront"></a> <a href="mailto:hassanrehman5890@gmail.com"><img src="./docs/contact-hassan.svg" width="164" height="40" alt="Contact Hassan"></a>
+<a href="https://crumbelle.ca/"><img src="./docs/explore-storefront.svg" width="190" height="40" alt="Explore the storefront"></a> <a href="https://wa.me/923190117360"><img src="./docs/contact-hassan.svg" width="130" height="40" alt="WhatsApp Hassan"></a>
 </p>
