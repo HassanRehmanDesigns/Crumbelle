@@ -58,14 +58,22 @@ The storefront builds on Shopify's **Horizon** theme with custom Liquid sections
 
 **Shopify / Liquid / HTML5 / CSS3 / JavaScript / JSON**
 
-| Technology | Used for |
-| --- | --- |
-| **Shopify** | Storefront platform and theme integration |
-| **Liquid** | Dynamic theme markup and reusable sections |
-| **HTML5** | Semantic page structure |
-| **CSS3** | Layout, responsive styling, typography, and visual effects |
-| **JavaScript** | Interactive storefront behaviour |
-| **JSON** | Page templates and theme configuration |
+<table width="100%">
+<thead>
+<tr>
+<th align="left" width="220">Technology</th>
+<th align="left" width="1000">Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Shopify</strong></td><td>Storefront platform and theme integration</td></tr>
+<tr><td><strong>Liquid</strong></td><td>Dynamic theme markup and reusable sections</td></tr>
+<tr><td><strong>HTML5</strong></td><td>Semantic page structure</td></tr>
+<tr><td><strong>CSS3</strong></td><td>Layout, responsive styling, typography, and visual effects</td></tr>
+<tr><td><strong>JavaScript</strong></td><td>Interactive storefront behaviour</td></tr>
+<tr><td><strong>JSON</strong></td><td>Page templates and theme configuration</td></tr>
+</tbody>
+</table>
 
 **Theme foundation:** Shopify Horizon.
 
