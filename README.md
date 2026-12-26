@@ -8,12 +8,6 @@
 
 Shopify storefront design and theme customization for Crumbelle.
 
-<p>
-  <img src="https://img.shields.io/badge/Shopify-Storefront-7AB55C?style=flat-square&amp;logo=shopify&amp;logoColor=white" alt="Shopify storefront">
-  <img src="https://img.shields.io/badge/Theme-Horizon-382B29?style=flat-square" alt="Built on Horizon">
-  <img src="https://img.shields.io/badge/Source-Liquid_%2B_CSS-C45B36?style=flat-square" alt="Liquid and CSS source">
-</p>
-
 <p align="center">
 <a href="https://crumbelle.ca/"><img src="./docs/visit-site.svg" width="164" height="40" alt="Visit Crumbelle"></a> <a href="./design-source/"><img src="./docs/explore-code.svg" width="164" height="40" alt="Explore the code"></a>
 </p>
