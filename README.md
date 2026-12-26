@@ -120,18 +120,6 @@ Browse the linked source to review the section structure and styling. For the wo
 
 This is a curated source showcase, not an installable Shopify theme. Referenced images, snippets, blocks, scripts, and store settings are not included, so these files do not run as a standalone website.
 
-## Source Validation
-
-GitHub Actions validates section schema JSON, SVG markup, and local documentation links on pushes to main and pull requests.
-
-Run the same checks locally with Python 3.12 or later.
-
-```sh
-python scripts/validate_source.py
-```
-
-These checks verify the published source structure. They do not render the storefront or replace a complete Shopify theme check.
-
 ## Credits
 
 The underlying **Horizon** theme is by **Shopify**. Crumbelle branding and storefront assets belong to their respective owners. No reuse license is granted by this repository.
